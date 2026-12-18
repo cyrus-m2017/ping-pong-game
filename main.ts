@@ -1,3 +1,7 @@
+info.onScore(100, function () {
+    game.gameOver(true)
+    game.setGameOverEffect(true, effects.confetti)
+})
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Projectile, function (sprite, otherSprite) {
     otherSprite.vy = -70
     info.changeScoreBy(1)
@@ -53,6 +57,7 @@ let Bouncy_ball = sprites.create(img`
     `, SpriteKind.Projectile)
 Bouncy_ball.setVelocity(70, -70)
 Bouncy_ball.setBounceOnWall(true)
+game.setGameOverScoringType(game.ScoringType.HighScore)
 game.onUpdate(function () {
     if (Bouncy_ball.bottom > 115) {
         info.changeLifeBy(-1)
